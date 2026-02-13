@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Валентинка 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tenor -->
+    <script async src="https://tenor.com/embed.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: url('valentine.jpg') center / cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 24px;
+            border-radius: 20px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 12px 0 18px;
+        }
+
+        /* ГИФКИ — ЦЕЛЬНЫЕ */
+        .gif-wrap {
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .buttons {
+            margin-top: 18px;
+            position: relative;
+            height: 90px;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+            transition: transform 0.25s ease;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+            left: 20px;
+            z-index: 5;
+        }
+
+        #no {
+            background: #ccc;
+            right: 20px;
+            z-index: 4;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            font-size: 22px;
+            color: #ff4d6d;
+        }
+
+        /* ФЕЙЕРВЕРКИ */
+        .heart {
+            position: fixed;
+            font-size: 28px;
+            animation: fly 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fly {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-240px) scale(2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- ПЕРВАЯ ГИФКА -->
+    <div id="gif" class="gif-wrap">
+        <div class="tenor-gif-embed"
+             data-postid="3361914962834014496"
+             data-share-method="host"
+             data-aspect-ratio="1.05957"
+             data-width="100%">
+        </div>
+    </div>
+
+    <!-- ВТОРАЯ ГИФКА -->
+    <div id="yesGif" class="gif-wrap" style="display:none;">
+        <div class="tenor-gif-embed"
+             data-postid="13874597465072197683"
+             data-share-method="host"
+             data-aspect-ratio="1.00855"
+             data-width="100%">
+        </div>
+    </div>
+
+    <h1 id="question">Будешь сегодня моим, котик? 💘</h1>
+
+    <div class="buttons">
+        <button id="yes">Да 💕</button>
+        <button id="no">Нет 🙃</button>
+    </div>
+
+    <div class="message" id="message">
+        Ммм… я так и знала 💋
+    </div>
+</div>
+
+<!-- ЗВУК -->
+<audio id="kissSound" src="kiss.mp3" preload="auto"></audio>
+
+<script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const gif = document.getElementById('gif');
+    const yesGif = document.getElementById('yesGif');
+    const message = document.getElementById('message');
+    const question = document.getElementById('question');
+    const kissSound = document.getElementById('kissSound');
+
+    let scale = 1;
+
+    noBtn.addEventListener('click', () => {
+        scale += 0.6;
+        yesBtn.style.transform = `scale(${scale})`;
+        yesBtn.style.zIndex = 10;
+    });
+
+    yesBtn.addEventListener('click', () => {
+        kissSound.play();
+
+        gif.style.display = 'none';
+        yesGif.style.display = 'block';
+        question.style.display = 'none';
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+        message.style.display = 'block';
+
+        fireworks();
+    });
+
+    function fireworks() {
+        for (let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 2000);
+        }
+    }
+</script>
+
+</body>
+</html>
